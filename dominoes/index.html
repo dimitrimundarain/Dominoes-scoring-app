@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominoes Scoring App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card" id="setupSection">
+      <div class="setup-hero">
+        <div class="title-with-icon">
+          <div class="domino-icon domino-icon-large" aria-hidden="true">
+            <span class="dot top-1"></span>
+            <span class="dot top-2"></span>
+            <span class="dot top-3"></span>
+            <span class="dot top-4"></span>
+            <span class="dot top-5"></span>
+            <span class="dot top-6"></span>
+            <span class="dot bottom-1"></span>
+            <span class="dot bottom-2"></span>
+            <span class="dot bottom-3"></span>
+            <span class="dot bottom-4"></span>
+            <span class="dot bottom-5"></span>
+            <span class="dot bottom-6"></span>
+          </div>
+          <div>
+            <h1>Dominoes Tournament Setup</h1>
+            <p class="hero-copy">Track every round, keep your scores saved, and continue on any device once deployed.</p>
+          </div>
+        </div>
+      </div>
+      <div id="savedGameBanner" class="saved-game-banner hidden">
+        <div>
+          <strong>Saved tournament found.</strong>
+          <p id="savedGameSummary">Resume where you left off or clear it and start fresh.</p>
+        </div>
+        <div class="saved-game-actions">
+          <button id="resumeSavedButton" type="button" class="secondary-button">Resume Saved Tournament</button>
+          <button id="clearSavedButton" type="button" class="ghost-button">Clear Saved Data</button>
+        </div>
+      </div>
+      <form id="setupForm" novalidate>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="team1Name">Team 1 Name</label>
+            <input id="team1Name" name="team1Name" type="text" placeholder="DIM-JOS" required />
+            <p class="hint">Enter 2 player initials of 2-3 letters/digits each separated by "-".</p>
+          </div>
+          <div class="field-group">
+            <label for="team2Name">Team 2 Name</label>
+            <input id="team2Name" name="team2Name" type="text" placeholder="SAM-ANA" required />
+            <p class="hint">Enter 2 player initials of 2-3 letters/digits each separated by "-".</p>
+          </div>
+        </div>
+        <fieldset class="field-group">
+          <legend>Starting player</legend>
+          <div class="starter-grid" id="starterOptions">
+            <label><input type="radio" name="startingPlayer" value="0" checked /> <span id="starter0">Team 1 player 1</span></label>
+            <label><input type="radio" name="startingPlayer" value="1" /> <span id="starter1">Team 1 player 2</span></label>
+            <label><input type="radio" name="startingPlayer" value="2" /> <span id="starter2">Team 2 player 2</span></label>
+            <label><input type="radio" name="startingPlayer" value="3" /> <span id="starter3">Team 2 player 1</span></label>
+          </div>
+        </fieldset>
+        <div class="field-group">
+          <button type="submit" class="primary-button">Start Tournament</button>
+        </div>
+        <p id="setupError" class="error-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card hidden" id="gameSection">
+      <div class="section-header">
+        <div class="title-with-icon">
+          <div class="domino-icon" aria-hidden="true">
+            <!-- Top 6 dots -->
+            <span class="dot top-1"></span>
+            <span class="dot top-2"></span>
+            <span class="dot top-3"></span>
+            <span class="dot top-4"></span>
+            <span class="dot top-5"></span>
+            <span class="dot top-6"></span>
+            <!-- Bottom 6 dots -->
+            <span class="dot bottom-1"></span>
+            <span class="dot bottom-2"></span>
+            <span class="dot bottom-3"></span>
+            <span class="dot bottom-4"></span>
+            <span class="dot bottom-5"></span>
+            <span class="dot bottom-6"></span>
+          </div>
+          <h1>Dominoes Tournament</h1>
+        </div>
+        <div class="status-block">
+          <span id="gameNumberLabel"></span>
+          <span id="nextStarterLabel"></span>
+          <span id="gameScores"></span>
+        </div>
+      </div>
+
+      <div class="team-row">
+        <div class="team-card" id="team1Card">
+          <h2 id="team1Title">Team 1</h2>
+          <p class="team-score">Score: <span id="team1Score">0</span></p>
+          <ul id="team1Players" class="player-list"></ul>
+        </div>
+        <div class="team-card" id="team2Card">
+          <h2 id="team2Title">Team 2</h2>
+          <p class="team-score">Score: <span id="team2Score">0</span></p>
+          <ul id="team2Players" class="player-list"></ul>
+        </div>
+      </div>
+
+      <div class="card secondary-card">
+        <h2>Record Round Result</h2>
+        <form id="roundForm" novalidate>
+          <fieldset class="field-group">
+            <legend>Winning team</legend>
+            <label><input type="radio" name="winningTeam" value="1" checked /> <span id="roundTeam1Label">Team 1</span></label>
+            <label><input type="radio" name="winningTeam" value="2" /> <span id="roundTeam2Label">Team 2</span></label>
+          </fieldset>
+          <div class="field-group">
+            <label for="roundPoints">Round points</label>
+            <input id="roundPoints" name="roundPoints" type="number" min="1" placeholder="Enter points" required />
+            <p id="pointsHint" class="hint">Enter the winning team's points for this round.</p>
+          </div>
+          <button type="submit" class="primary-button">Submit Round</button>
+          <p id="roundMessage" class="info-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="gameResult" class="card result-card hidden">
+        <h2 id="resultTitle"></h2>
+        <p id="resultSummary"></p>
+        <div id="resultPayout" class="payout-box"></div>
+        <button id="nextGameButton" class="secondary-button hidden">Continue to Next Game</button>
+        <button id="viewRankingButton" class="secondary-button hidden">View Final Ranking</button>
+      </div>
+
+      <div class="card history-card">
+        <h2>Round History</h2>
+        <div id="scoreTally" class="score-tally"></div>
+      </div>
+
+      <div class="toolbar-row">
+        <p id="saveStatus" class="save-status" aria-live="polite"></p>
+        <button id="resetTournamentButton" class="secondary-button">Reset Tournament</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="rankingSection">
+      <h1>Final Player Ranking</h1>
+      <div id="rankingList" class="ranking-list"></div>
+      <button id="restartTournamentButton" class="primary-button">Start New Tournament</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

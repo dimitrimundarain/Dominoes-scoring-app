@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="setup-card" id="setupCard">
+      <h1>Tic-Tac-Toe</h1>
+      <form id="playerForm" novalidate>
+        <div class="field-group">
+          <label for="playerOneName">Player 1 Name</label>
+          <input id="playerOneName" name="playerOneName" type="text" placeholder="Enter name" required />
+        </div>
+        <div class="field-group">
+          <label for="playerTwoName">Player 2 Name</label>
+          <input id="playerTwoName" name="playerTwoName" type="text" placeholder="Enter name" required />
+        </div>
+        <fieldset class="field-group symbol-group">
+          <legend>Choose your symbol</legend>
+          <label>
+            <input type="radio" name="playerSymbol" value="X" checked />
+            Crosses (X)
+          </label>
+          <label>
+            <input type="radio" name="playerSymbol" value="O" />
+            Naughts (O)
+          </label>
+        </fieldset>
+        <button type="submit" class="primary-button">Start Game</button>
+      </form>
+    </section>
+
+    <section class="game-card hidden" id="gameCard">
+      <div class="status-bar" id="statusBar" aria-live="polite"></div>
+      <div class="board" id="board" role="grid" aria-label="Tic tac toe board"></div>
+      <button id="restartButton" class="secondary-button">Restart Game</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
