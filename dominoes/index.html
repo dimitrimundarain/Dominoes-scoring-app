@@ -42,6 +42,18 @@
         </div>
       </div>
       <form id="setupForm" novalidate>
+        <div class="card secondary-card player-pool-card">
+          <h2>Player Pool</h2>
+          <p class="hint">Add players once, then pick 4 players and mark exactly 2 as Team 1 to auto-build team initials.</p>
+          <div class="player-pool-controls">
+            <input id="playerNameInput" name="playerName" type="text" placeholder="Add player name" />
+            <button id="addPlayerButton" type="button" class="secondary-button">Add Player</button>
+            <button id="clearPlayersButton" type="button" class="ghost-button">Clear Players</button>
+          </div>
+          <p id="playerPoolMessage" class="info-message" aria-live="polite"></p>
+          <div id="playerPoolList" class="player-pool-list" role="group" aria-label="Saved players"></div>
+        </div>
+
         <div class="grid-2">
           <div class="field-group">
             <label for="team1Name">Team 1 Name</label>
@@ -125,6 +137,7 @@
             <p id="pointsHint" class="hint">Enter the winning team's points for this round.</p>
           </div>
           <button type="submit" class="primary-button">Submit Round</button>
+          <button id="cancelRoundEditButton" type="button" class="ghost-button hidden">Cancel Edit</button>
           <p id="roundMessage" class="info-message" aria-live="polite"></p>
         </form>
       </div>
@@ -133,6 +146,11 @@
         <h2 id="resultTitle"></h2>
         <p id="resultSummary"></p>
         <div id="resultPayout" class="payout-box"></div>
+        <button id="toggleCorrectionModeButton" class="ghost-button" type="button">Enable Correction Mode</button>
+        <div id="secondGameOrderBox" class="second-game-order-box hidden">
+          <p id="secondGameOrderSummary" class="hint"></p>
+          <button id="toggleSecondGameOrderButton" class="ghost-button" type="button">Switch Game 2 Team Order</button>
+        </div>
         <button id="nextGameButton" class="secondary-button hidden">Continue to Next Game</button>
         <button id="viewRankingButton" class="secondary-button hidden">View Final Ranking</button>
       </div>
